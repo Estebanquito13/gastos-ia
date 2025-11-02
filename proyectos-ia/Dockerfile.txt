@@ -1,0 +1,20 @@
+FROM n8nio/n8n:latest
+
+# Configura el directorio de trabajo
+WORKDIR /data
+
+# Copia tus workflows exportados (opcional, también se pueden importar manualmente luego)
+COPY ./expense-tracker.json /data/expense-tracker.json
+
+# Variables de entorno por defecto (se pueden sobreescribir en Render)
+ENV N8N_BASIC_AUTH_ACTIVE=true
+ENV N8N_BASIC_AUTH_USER=admin
+ENV N8N_BASIC_AUTH_PASSWORD=admin123
+ENV N8N_PORT=5678
+ENV N8N_PROTOCOL=https
+ENV WEBHOOK_URL=https://your-app-name.onrender.com/
+ENV N8N_HOST=0.0.0.0
+ENV GENERIC_TIMEZONE=Europe/Berlin
+ENV NODE_ENV=production
+
+EXPOSE 5678
